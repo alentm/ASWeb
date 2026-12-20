@@ -70,8 +70,10 @@ if( $_SERVER['REQUEST_METHOD'] == 'POST') {
         $mail = new PHPMailer;
         $mail->IsHTML(true);                                    
         $mail->CharSet = 'UTF-8';
-        $mail->From = $email;
-        $mail->FromName = $name;
+        // Use the site's mailbox as the sender for better mail-provider acceptance.
+        // Keep the visitor's address in Reply-To so the business can respond directly.
+        $mail->From = $to;
+        $mail->FromName = 'Alfa Spot Electronics Website';
         if(strpos($to, ',') !== false){
             $email_addresses = explode(',', $to);
             foreach($email_addresses as $email_address) {
